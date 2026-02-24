@@ -1,0 +1,36 @@
+{% extends 'pg_app/base.html' %} {% block title %}House Rules{% endblock %} {% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5"><i class="fas fa-gavel me-2" style="color: #8B4513;"></i>Our House Rules</h1>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-body">
+                    <p class="lead text-center mb-4">We have established these rules to ensure a peaceful and comfortable environment for all residents.</p>
+
+                    <div class="row">
+                        {% for rule in rules %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 {% if rule.is_allowed %}border-success{% else %}border-danger{% endif %}">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="{% if rule.is_allowed %}fas fa-check-circle text-success fa-2x{% else %}fas fa-times-circle text-danger fa-2x{% endif %} me-3"></i>
+                                        <h5 class="card-title mb-0">{{ rule.title }}</h5>
+                                    </div>
+                                    <p class="card-text ms-5">{{ rule.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="alert alert-warning mt-4">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Important:</strong> Violation of rules may result in penalties or eviction from the PG.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

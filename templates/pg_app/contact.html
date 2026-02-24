@@ -1,0 +1,170 @@
+{% extends 'pg_app/base.html' %} {% block title %}Contact Us{% endblock %} {% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5"><i class="fas fa-phone-alt me-2" style="color: #8B4513;"></i>Contact Us</h1>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-map-marker-alt fa-3x mb-3" style="color: #8B4513;"></i>
+                    <h5>Our Address</h5>
+                    <p>No. 282/366, CNR Layout Main Road,<br> Near Kanti Sweets, Nanjappa Garden,<br> Agara Main Road, Babusabpalya,<br> Banaswadi, Horamavu,<br> Bangalore - 560043, Karnataka</p>
+                    <!-- Clickable Google Maps Link -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=No.%20282/366%20CNR%20Layout%20Main%20Road%20Near%20Kanti%20Sweets%20Nanjappa%20Garden%20Agara%20Main%20Road%20Babusabpalya%20Banaswadi%20Horamavu%20Bangalore%20560043%20Karnataka" target="_blank"
+                        class="btn btn-outline-primary btn-sm mt-2">
+                        <i class="fas fa-map-marked-alt me-2"></i>Open in Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-phone fa-3x mb-3" style="color: #8B4513;"></i>
+                    <h5>Phone Number</h5>
+                    <p class="mb-1"><strong>Main Number:</strong><br>+91 97428 45442</p>
+                    <p><strong>For Booking:</strong><br>+91 97428 45442</p>
+                    <a href="tel:+919742845442" class="btn btn-primary">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-clock fa-3x mb-3" style="color: #8B4513;"></i>
+                    <h5>Visiting Hours</h5>
+                    <p class="mb-1"><strong>Mon-Sat:</strong> 10:00 AM - 7:00 PM</p>
+                    <p><strong>Sunday:</strong> 12:00 PM - 5:00 PM</p>
+                    <p class="text-muted small">*Please call before visiting on Sunday</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4"><i class="fas fa-paper-plane me-2" style="color: #8B4513;"></i>Send Us a Message</h5>
+
+                    <form method="post" action="{% url 'contact' %}">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Your Message *</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4"><i class="fas fa-map-marked-alt me-2" style="color: #8B4513;"></i>Our Location</h5>
+
+                    <!-- Google Maps - Without API Key -->
+                    <div class="ratio ratio-16x9 mb-3">
+                        <iframe src="https://maps.google.com/maps?q=No.%20282/366%20CNR%20Layout%20Main%20Road%20Near%20Kanti%20Sweets%20Nanjappa%20Garden%20Agara%20Main%20Road%20Babusabpalya%20Banaswadi%20Horamavu%20Bangalore%20560043%20Karnataka&output=embed&z=17" style="border:0;"
+                            allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+
+                    <!-- Clickable link to open in Google Maps -->
+                    <div class="text-center mt-3">
+                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                            <a href="https://www.google.com/maps/search/?api=1&query=No.%20282/366%20CNR%20Layout%20Main%20Road%20Near%20Kanti%20Sweets%20Nanjappa%20Garden%20Agara%20Main%20Road%20Babusabpalya%20Banaswadi%20Horamavu%20Bangalore%20560043%20Karnataka" target="_blank"
+                                class="btn btn-primary">
+                                <i class="fas fa-directions me-2"></i>Get Directions
+                            </a>
+                            <a href="https://www.google.com/maps/place/No.+282%2F366,+CNR+Layout+Main+Road,+Near+Kanti+Sweets,+Nanjappa+Garden,+Agara+Main+Road,+Babusabpalya,+Banaswadi,+Horamavu,+Bangalore,+Karnataka+560043" target="_blank" class="btn btn-outline-primary">
+                                <i class="fas fa-map-pin me-2"></i>View on Google Maps
+                            </a>
+                        </div>
+                        <p class="text-muted small mt-2">Click above to open in Google Maps app or website</p>
+                    </div>
+
+                    <!-- Address in structured format -->
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h6 class="fw-bold"><i class="fas fa-location-dot me-2 text-danger"></i>Complete Address:</h6>
+                        <p class="mb-0">
+                            <strong>No. 282/366, CNR Layout Main Road</strong><br> Near Kanti Sweets, Nanjappa Garden<br> Agara Main Road, Babusabpalya<br> Banaswadi, Horamavu<br>
+                            <strong>Bangalore - 560043, Karnataka</strong>
+                        </p>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5><i class="fas fa-subway me-2" style="color: #8B4513;"></i>Nearby Railway Station</h5>
+                        <p>Bangalore City Railway Station - 8 km</p>
+
+                        <h5><i class="fas fa-bus me-2" style="color: #8B4513;"></i>Nearby Bus Stand</h5>
+                        <p>Kempegowda Bus Stand - 7 km</p>
+
+                        <h5><i class="fas fa-plane me-2" style="color: #8B4513;"></i>Nearby Airport</h5>
+                        <p>Kempegowda International Airport - 35 km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS for better styling -->
+<style>
+    .btn-outline-primary:hover {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border-color: var(--primary-color);
+    }
+    
+    .ratio iframe {
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        width: 100%;
+        height: 100%;
+    }
+    
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+    
+    .btn-primary,
+    .btn-outline-primary {
+        padding: 10px 20px;
+        font-weight: 500;
+    }
+    
+    @media (max-width: 768px) {
+        .btn-primary,
+        .btn-outline-primary {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+    }
+</style>
+{% endblock %}

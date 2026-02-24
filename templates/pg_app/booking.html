@@ -1,0 +1,101 @@
+{% extends 'pg_app/base.html' %} {% block title %}Book Your Room{% endblock %} {% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header" style="background: linear-gradient(135deg, #8B4513, #D2691E); color: white;">
+                    <h4 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Book Your Room at Krishna Gujarati PG</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{% url 'booking' %}">
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required placeholder="Your full name">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required placeholder="you@example.com">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required placeholder="98765 43210">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="room_type" class="form-label">Select Room Type *</label>
+                                <select class="form-select" id="room_type" name="room_type" required>
+                                    <option value="">Choose a room type...</option>
+                                    {% for room in room_types %}
+                                    <option value="{{ room.id }}" {% if request.GET.room_type == room.id|stringformat:"i" %}selected{% endif %}>
+                                        {% if room.sharing_type == 2 %}Double Sharing
+                                        {% elif room.sharing_type == 3 %}Triple Sharing
+                                        {% else %}Four Sharing{% endif %} - ₹{{ room.price_per_month }}/month ({{ room.available_rooms }} available)
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="check_in_date" class="form-label">Preferred Check-in Date *</label>
+                            <input type="date" class="form-control" id="check_in_date" name="check_in_date" min="2024-01-01" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="special_requests" class="form-label">Special Requests (Optional)</label>
+                            <textarea class="form-control" id="special_requests" name="special_requests" rows="3" placeholder="If you have any special requests, write here..."></textarea>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="mb-3">Booking Terms & Conditions</h5>
+                        <ul class="small">
+                            <li>Advance payment of ₹1000 required to confirm booking</li>
+                            <li>Full refund if cancelled 7 days before check-in</li>
+                            <li>No refund if cancelled within 7 days</li>
+                            <li>Security deposit of ₹5000 required at check-in</li>
+                            <li>Rent to be paid monthly in advance</li>
+                        </ul>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label" for="terms">I agree to all terms and conditions</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Booking Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5><i class="fas fa-phone-alt me-2" style="color: #8B4513;"></i>For Immediate Booking</h5>
+                    <p class="mb-2">Call: <strong>+91 97428 45442</strong></p>
+                    <a href="https://wa.me/919742845442" class="btn btn-success" target="_blank">
+                        <i class="fab fa-whatsapp me-2"></i>Message on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set min date for check-in to tomorrow
+        const today = new Date();
+        today.setDate(today.getDate() + 1);
+        const tomorrow = today.toISOString().split('T')[0];
+        document.getElementById('check_in_date').min = tomorrow;
+    });
+</script>
+{% endblock %}

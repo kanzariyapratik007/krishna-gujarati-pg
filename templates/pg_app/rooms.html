@@ -1,0 +1,57 @@
+{% extends 'pg_app/base.html' %} {% block title %}Our Rooms{% endblock %} {% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5"><i class="fas fa-bed me-2" style="color: #8B4513;"></i>Our Room Types</h1>
+
+    <div class="row">
+        {% for room in room_types %}
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                {% if room.image %}
+                <img src="{{ room.image.url }}" class="card-img-top" alt="{{ room.sharing_type }} Sharing" style="height: 250px; object-fit: cover;"> {% else %}
+                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 250px;">
+                    <i class="fas fa-bed fa-5x"></i>
+                </div>
+                {% endif %}
+
+                <div class="card-body">
+                    <h3 class="card-title">
+                        {% if room.sharing_type == 2 %}Double Sharing {% elif room.sharing_type == 3 %}Triple Sharing {% else %}Four Sharing{% endif %}
+                    </h3>
+
+                    <div class="price-tag mb-3">₹{{ room.price_per_month }}/month</div>
+
+                    <p class="card-text">{{ room.description }}</p>
+
+                    <h5 class="mt-4"><i class="fas fa-star me-2" style="color: #FFD700;"></i>Special Features</h5>
+                    <ul class="list-unstyled">
+                        {% if room.sharing_type == 2 %}
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Workspace (Desk & Chair)</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Perfect for business travelers</li>
+                        {% elif room.sharing_type == 3 %}
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Private Balcony</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Perfect for relaxation</li>
+                        {% elif room.sharing_type == 4 %}
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Private Bathroom (En-suite)</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Shower, Toilet & Sink</li>
+                        {% endif %}
+                    </ul>
+
+                    <p class="text-success mt-3">
+                        <i class="fas fa-door-open me-2"></i>{{ room.available_rooms }} rooms available
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'room_detail' room.sharing_type %}" class="btn btn-primary">
+                            <i class="fas fa-info-circle me-2"></i>View Details
+                        </a>
+                        <a href="{% url 'booking' %}?room_type={{ room.id }}" class="btn btn-outline-primary">
+                            <i class="fas fa-calendar-check me-2"></i>Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

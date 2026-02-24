@@ -1,0 +1,91 @@
+{% extends 'pg_app/base.html' %} {% block title %}About Us{% endblock %} {% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" class="img-fluid rounded" alt="Krishna Gujarati PG" style="width: 100%; height: 400px; object-fit: cover;">
+        </div>
+        <div class="col-md-6 mb-4">
+            <h1 class="mb-4">About Krishna Gujarati PG</h1>
+            <p class="lead">Your home away from home for the Gujarati community in Bangalore!</p>
+
+            <p>Established in 2015, Krishna Gujarati PG provides comfortable and affordable accommodation for Gujarati students and professionals in Bangalore. Located in the heart of the city, we offer easy access to major tech parks, educational institutions,
+                and shopping centers.</p>
+
+            <h4 class="mt-4">Our Mission</h4>
+            <p>To provide a safe, comfortable, and homely environment for our residents, making their stay in Bangalore memorable and hassle-free.</p>
+
+            <h4 class="mt-4">Why Choose Us?</h4>
+            <div class="row">
+                <div class="col-6">
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Gujarati Community</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Vegetarian Food</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> 24/7 Security</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Parking Facility</li>
+                    </ul>
+                </div>
+                <div class="col-6">
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check-circle text-success me-2"></i> High-Speed WiFi</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Home-like Food</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Regular Cleaning</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Power Backup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Our Numbers</h2>
+            <div class="row">
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h2 class="text-primary mb-0">500+</h2>
+                            <p class="mb-0">Happy Residents</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h2 class="text-primary mb-0">8+</h2>
+                            <p class="mb-0">Years of Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h2 class="text-primary mb-0">24/7</h2>
+                            <p class="mb-0">Security</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <h2 class="text-primary mb-0">3</h2>
+                            <p class="mb-0">Room Types</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <h2 class="mb-4">Ready to Join Our Community?</h2>
+            <a href="{% url 'rooms' %}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-bed me-2"></i>View Our Rooms
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-phone me-2"></i>Contact Us
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

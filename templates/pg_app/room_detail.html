@@ -1,0 +1,99 @@
+{% extends 'pg_app/base.html' %} {% block title %}Room Details{% endblock %} {% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'rooms' %}">Rooms</a></li>
+                    <li class="breadcrumb-item active">
+                        {% if room_type.sharing_type == 2 %}Double Sharing {% elif room_type.sharing_type == 3 %}Triple Sharing {% else %}Four Sharing{% endif %}
+                    </li>
+                </ol>
+            </nav>
+
+            <h1>
+                {% if room_type.sharing_type == 2 %}Double Sharing {% elif room_type.sharing_type == 3 %}Triple Sharing {% else %}Four Sharing{% endif %} Room
+            </h1>
+            <h3 class="price-tag mb-4">₹{{ room_type.price_per_month }}/month</h3>
+
+            {% if room_type.image %}
+            <img src="{{ room_type.image.url }}" class="img-fluid rounded mb-4" alt="Room" style="width: 100%; max-height: 400px; object-fit: cover;"> {% endif %}
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle me-2" style="color: #8B4513;"></i>Description</h5>
+                    <p class="card-text">{{ room_type.description }}</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-star me-2" style="color: #8B4513;"></i>Special Features</h5>
+                    <ul class="list-group list-group-flush">
+                        {% if room_type.sharing_type == 2 %}
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Workspace (Desk & Chair)</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Perfect for business travelers</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Professional environment</li>
+                        {% elif room_type.sharing_type == 3 %}
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Private Balcony</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Perfect for relaxation</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Fresh air and views</li>
+                        {% elif room_type.sharing_type == 4 %}
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Private Bathroom (En-suite)</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Shower, Toilet & Sink</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Complete privacy</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-concierge-bell me-2" style="color: #8B4513;"></i>All Amenities</h5>
+                    <div class="row">
+                        {% for amenity in amenities %}
+                        <div class="col-md-4 col-6 mb-3">
+                            <i class="{{ amenity.icon }} me-2" style="color: #8B4513;"></i> {{ amenity.name }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sticky-top" style="top: 100px;">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-file-invoice me-2"></i>Booking Summary</h5>
+                    <hr>
+                    <p><strong>Room Type:</strong> {% if room_type.sharing_type == 2 %}Double Sharing {% elif room_type.sharing_type == 3 %}Triple Sharing {% else %}Four Sharing{% endif %}
+                    </p>
+                    <p><strong>Price:</strong> ₹{{ room_type.price_per_month }}/month</p>
+                    <p><strong>Available Rooms:</strong> {{ room_type.available_rooms }}</p>
+                    <p><strong>Security Deposit:</strong> ₹5,000 (Refundable)</p>
+                    <hr>
+                    <p><strong>Total (First Month):</strong> ₹{{ room_type.price_per_month|add:"5000" }}</p>
+
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'booking' %}?room_type={{ room_type.id }}" class="btn btn-primary">
+                            <i class="fas fa-calendar-check me-2"></i>Book Now
+                        </a>
+                        <a href="tel:+919742845442" class="btn btn-outline-primary">
+                            <i class="fas fa-phone me-2"></i>Call Us
+                        </a>
+                        <a href="https://wa.me/919742845442" class="btn btn-success" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>Inquire on WhatsApp
+                        </a>
+                    </div>
+
+                    <hr>
+                    <p class="small text-muted mb-0">
+                        <i class="fas fa-info-circle me-1"></i> Advance payment of ₹1000 required to confirm booking.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

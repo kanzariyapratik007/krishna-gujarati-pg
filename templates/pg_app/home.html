@@ -1,0 +1,250 @@
+{% extends 'pg_app/base.html' %} {% load static %} {% block title %}Home{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(139,69,19,0.8)), url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; color: white; padding: 150px 0;">
+    <div class="container text-center">
+        <h1 class="display-3 mb-4">Welcome to Krishna Gujarati PG</h1>
+        <p class="lead mb-4">Comfortable and safe accommodation for the Gujarati community in Bangalore</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'rooms' %}" class="btn btn-primary btn-lg"><i class="fas fa-bed me-2"></i>View Our Rooms</a>
+            <a href="{% url 'booking' %}" class="btn btn-outline-primary btn-lg"><i class="fas fa-calendar-check me-2"></i>Book Today</a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Strip with WhatsApp and Call Buttons -->
+<section class="py-3" style="background-color: #FFD700;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h4 class="mb-2 mb-md-0 text-dark"><i class="fas fa-phone-alt me-2"></i> Contact Us: +91 97428 45442</h4>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div class="d-flex justify-content-center justify-content-md-end gap-2">
+                    <!-- Call Button -->
+                    <a href="tel:+919742845442" class="btn btn-success" target="_blank">
+                        <i class="fas fa-phone-alt me-2"></i>Call Now
+                    </a>
+                    <!-- WhatsApp Button -->
+                    <a href="https://wa.me/919742845442?text=Hello!%20I'm%20interested%20in%20Krishna%20Gujarati%20PG.%20Please%20share%20more%20details." class="btn btn-success" target="_blank">
+                        <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Room Types Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5"><i class="fas fa-bed me-2" style="color: #8B4513;"></i>Our Room Types</h2>
+        <div class="row">
+            {% for room in room_types %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if room.image %}
+                    <img src="{{ room.image.url }}" class="card-img-top" alt="{{ room.sharing_type }} Sharing" style="height: 200px; object-fit: cover;"> {% else %}
+                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-bed fa-4x"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            {% if room.sharing_type == 2 %}Double Sharing {% elif room.sharing_type == 3 %}Triple Sharing {% else %}Four Sharing{% endif %}
+                        </h5>
+                        <div class="price-tag mb-3">₹{{ room.price_per_month }}/month</div>
+                        <p class="card-text">{{ room.description|truncatechars:80 }}</p>
+                        <p class="text-success"><i class="fas fa-check-circle me-2"></i>{{ room.available_rooms }} rooms available</p>
+
+                        <!-- Room Card Buttons -->
+                        <div class="d-flex gap-2 mt-3">
+                            <a href="{% url 'room_detail' room.sharing_type %}" class="btn btn-outline-primary flex-grow-1">
+                                <i class="fas fa-info-circle me-2"></i>Details
+                            </a>
+                            <a href="tel:+919742845442" class="btn btn-outline-success" title="Call Now">
+                                <i class="fas fa-phone-alt"></i>
+                            </a>
+                            <a href="https://wa.me/919742845442?text=Hello!%20I'm%20interested%20in%20{% if room.sharing_type == 2 %}Double{% elif room.sharing_type == 3 %}Triple{% else %}Four{% endif %}%20Sharing%20room%20at%20Krishna%20Gujarati%20PG." class="btn btn-outline-success"
+                                title="WhatsApp" target="_blank">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- House Rules Section (Commented out) -->
+<!-- ... -->
+
+<!-- Facilities/Amenities (Commented out) -->
+<!-- ... -->
+
+<!-- Gallery Preview -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5"><i class="fas fa-images me-2" style="color: #8B4513;"></i>Our Gallery</h2>
+        <div class="row">
+            {% for image in gallery_images %}
+            <div class="col-md-4 col-6 mb-4">
+                <img src="{{ image.image.url }}" class="img-fluid rounded" alt="{{ image.title }}" style="height: 250px; width: 100%; object-fit: cover;">
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center">
+            <a href="{% url 'gallery' %}" class="btn btn-primary"><i class="fas fa-images me-2"></i>View All Photos</a>
+        </div>
+    </div>
+</section>
+
+<!-- Location Map -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5"><i class="fas fa-map-marker-alt me-2" style="color: #8B4513;"></i>Our Location</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5><i class="fas fa-address-card me-2"></i>Complete Address</h5>
+                        <p>No. 282/366, CNR Layout Main Road,<br> Near Kanti Sweets, Nanjappa Garden,<br> Agara Main Road, Babusabpalya,<br> Banaswadi, Horamavu,<br> Bangalore - 560043</p>
+
+                        <h5 class="mt-4"><i class="fas fa-phone me-2"></i>Contact</h5>
+                        <p>📞 +91 97428 45442</p>
+
+                        <h5 class="mt-4"><i class="fas fa-clock me-2"></i>Visiting Hours</h5>
+                        <p>Monday - Saturday: 10:00 AM - 7:00 PM<br> Sunday: 12:00 PM - 5:00 PM</p>
+
+                        <!-- Location Page Contact Buttons -->
+                        <div class="d-flex gap-2 mt-3">
+                            <a href="tel:+919742845442" class="btn btn-primary flex-grow-1">
+                                <i class="fas fa-phone-alt me-2"></i>Call Now
+                            </a>
+                            <a href="https://wa.me/919742845442?text=Hello!%20I%20want%20to%20know%20more%20about%20Krishna%20Gujarati%20PG%20at%20this%20location." class="btn btn-success flex-grow-1" target="_blank">
+                                <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.123456789!2d77.640123!3d13.020123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDAxJzEyLjUiTiA3N8KwMzgnMjQuNSJF!5e0!3m2!1sen!2sin!4v1234567890" style="border:0;"
+                        allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action with Both Buttons -->
+<section class="py-5" style="background: linear-gradient(135deg, #8B4513, #D2691E); color: white;">
+    <div class="container text-center">
+        <h2 class="mb-4"><i class="fas fa-home me-2"></i>Book Your Space Today!</h2>
+        <p class="lead mb-4">Limited rooms available. Book now and get special offers.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'booking' %}" class="btn btn-primary btn-lg px-4">
+                <i class="fas fa-calendar-check me-2"></i>Book Now
+            </a>
+            <a href="tel:+919742845442" class="btn btn-outline-primary btn-lg px-4">
+                <i class="fas fa-phone-alt me-2"></i>Call Us
+            </a>
+            <a href="https://wa.me/919742845442?text=Hello!%20I'm%20interested%20in%20booking%20a%20room%20at%20Krishna%20Gujarati%20PG." class="btn btn-success btn-lg px-4" target="_blank">
+                <i class="fab fa-whatsapp me-2"></i>WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Floating Action Buttons for Mobile -->
+<div class="floating-buttons d-md-none">
+    <a href="tel:+919742845442" class="float-call" title="Call Now">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+    <a href="https://wa.me/919742845442?text=Hello!%20I'm%20interested%20in%20Krishna%20Gujarati%20PG." class="float-wa" title="WhatsApp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
+<style>
+    /* Floating Action Buttons for Mobile */
+    
+    .floating-buttons {
+        position: fixed;
+        bottom: 30px;
+        left: 20px;
+        z-index: 1000;
+        display: flex;
+        gap: 10px;
+    }
+    
+    .float-call,
+    .float-wa {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        animation: pulse 2s infinite;
+        text-decoration: none;
+    }
+    
+    .float-call {
+        background: linear-gradient(135deg, #28a745, #218838);
+    }
+    
+    .float-wa {
+        background: linear-gradient(135deg, #25d366, #128C7E);
+    }
+    
+    .float-call:hover,
+    .float-wa:hover {
+        transform: scale(1.1);
+        color: white;
+    }
+    
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        50% {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+        100% {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+    }
+    /* Room Card Buttons */
+    
+    .btn-outline-success {
+        border-color: #25d366;
+        color: #25d366;
+    }
+    
+    .btn-outline-success:hover {
+        background-color: #25d366;
+        color: white;
+    }
+    /* Responsive Adjustments */
+    
+    @media (max-width: 768px) {
+        .floating-buttons {
+            bottom: 20px;
+            left: 15px;
+        }
+        .float-call,
+        .float-wa {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+        }
+    }
+</style>
+{% endblock %}
