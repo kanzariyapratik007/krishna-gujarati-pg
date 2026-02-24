@@ -1,5 +1,10 @@
 import os
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+# .env ફાઈલ લોડ કરો
+load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -87,12 +92,29 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'kanzariyapratik124@gmail.com'
-EMAIL_HOST_PASSWORD = 'bvjwlridmqucbjyc'
+#EMAIL_HOST_USER = 'kanzariyapratik124@gmail.com'
+#EMAIL_HOST_PASSWORD = 'bvjwlridmqucbjyc'
 
-TWILIO_ACCOUNT_SID ="AC820e3c0f356f546f11410d7e04297390"
-TWILIO_AUTH_TOKEN ="c26066605db3ecbf0fde51b0a6d07cd7"
-TWILIO_WHATSAPP_NUMBER ="whatsapp:+14155238886"
+import os
+from dotenv import load_dotenv
+
+# .env ફાઈલ લોડ કરો
+load_dotenv()
+
+# હવે આ રીતે વેરિએબલ વાંચો
+# જૂની લાઈનો (આને દૂર કરો):
+# SECRET_KEY = 'django-insecure-your-secret-key-here'
+# TWILIO_ACCOUNT_SID = 'your_twilio_account_sid'
+# TWILIO_AUTH_TOKEN = 'your_twilio_auth_token'
+# EMAIL_HOST_USER = 'kanzariyapratik124@gmail.com'
+# EMAIL_HOST_PASSWORD = 'your_app_password_here'
+
+# નવી લાઈનો (આ ઉમેરો):
+SECRET_KEY = os.getenv('SECRET_KEY')
+TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID')
+TWILIO_AUTH_TOKEN = os.getenv('TWILIO_AUTH_TOKEN')
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 
 ADMIN_WHATSAPP = 'whatsapp:+919742845442'  # તમારો WhatsApp નંબર
 ADMIN_EMAIL = 'kanzariyapratik124@gmail.com'
